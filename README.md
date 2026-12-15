@@ -86,7 +86,7 @@ screen layouts.
 
 Download the RPM from the releases page and install it:
 
-    devel-su pkcon install-local harbour-asteroid-blaster-2.2.0-1.noarch.rpm
+    devel-su pkcon install-local harbour-asteroid-blaster-2.2.1-1.noarch.rpm
 
 One package for every SailfishOS device from 3.4 up (see "Pure QML"
 below). The app runs in the sandbox and asks once for the camera, which it
@@ -166,6 +166,8 @@ Tilt your watch to rotate the ship. Tap the screen to pause. Tap again to resume
 
 ## Changelog
 
+The SailfishOS versions are in [CHANGELOG.md](CHANGELOG.md). The watch versions:
+
 ### v2.0 (2026)
 
 Complete rewrite from v1.1.
@@ -237,3 +239,17 @@ poetaster pointed this out in the forum (his spirit level does the same),
 and a sandboxed test on a Jolla C2 confirmed that the tilt works with
 only Camera. With Sensors, the store's validator rejected the game; with
 Camera, nothing else stands in the way.
+
+## Credits
+
+- The game is the AsteroidOS watch app Asteroid Blaster by moWerk
+  (Timo Könnecke); this branch is its SailfishOS port.
+- App developer poetaster, in the SailfishOS forum: the idea to ship pure
+  QML in one noarch package, and the Camera permission that gives the
+  accelerometer to a Jolla Store app.
+- Teko by the Teko Project Authors (github.com/googlefonts/teko), SIL Open
+  Font License 1.1, taken from AsteroidOS's asteroid-fonts
+  (`qml/game/fonts/`).
+- The AsteroidOS logo, from AsteroidOS's asteroid-launcher (`qml/game/img/`).
+- The title art is AI-generated with Grok (xAI), see "Start and game over
+  screens" above.
