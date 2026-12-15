@@ -1298,20 +1298,12 @@ Item {
             }
         }
 
-        // Test hook (set from main.cpp): log the sensor once a second
-        Timer {
-            interval: 1000
-            repeat: true
-            running: typeof selftestSensor !== "undefined" && selftestSensor
-            onTriggered: console.log("selftest accelerometer backend=" + accelerometer.connectedToBackend
-                                     + " xyz=" + (accelerometer.reading ? accelerometer.reading.x.toFixed(2) + ","
-                                                   + accelerometer.reading.y.toFixed(2) + ","
-                                                   + accelerometer.reading.z.toFixed(2) : "none"))
-        }
-
         Accelerometer {
             id: accelerometer
-            active: true
+            // On only during a round and during the calibration countdown,
+            // whose end reads the baseline (Dodger's pattern). calibrating is
+            // already true while the start screen waits for ENGAGE.
+            active: gameTimer.running || (calibrating && engaged)
         }
 
         // Test hook: dconf keys under /apps/harbour-asteroid-blaster/selftest
@@ -2160,10 +2152,10 @@ Item {
         ufoSpawnTimer.restart()
     }
 
-    // KeepAlive 1.2 API: instantiated element with a declarative condition.
-    // Prevention is scoped to live gameplay only — menus and game-over may
-    // blank normally.
+    // KeepAlive 1.2 API: DisplayBlanking is instantiable, not a singleton.
+    // Keep the display on only while a round is running. Paused, on the
+    // start screen or after game over it may blank as usual.
     DisplayBlanking {
-        preventBlanking: !gameOver && !paused
+        preventBlanking: gameTimer.running && !paused
     }
 }
