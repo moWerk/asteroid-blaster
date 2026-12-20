@@ -86,7 +86,7 @@ screen layouts.
 
 Download the RPM from the releases page and install it:
 
-    devel-su pkcon install-local harbour-asteroid-blaster-2.2.1-1.noarch.rpm
+    devel-su pkcon install-local harbour-asteroid-blaster-2.2.2-1.noarch.rpm
 
 One package for every SailfishOS device from 3.4 up (see "Pure QML"
 below). The app runs in the sandbox and asks once for the camera, which it

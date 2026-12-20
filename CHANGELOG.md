@@ -2,7 +2,7 @@
 
 Newest first. The watch versions (v1.0 to v2.0) are in the README.
 
-## Unreleased
+## 2.2.2 (2026-12-20)
 
 - The accelerometer is on only during a round and during the
   calibration countdown, and the display is kept on only while a round
